@@ -39,6 +39,11 @@ function daisyChainChoices() {
   };
 }
 
+// Labels live at RCR.Settings.<Setting>.Options.<value>
+function choices(setting, values) {
+  return Object.fromEntries(values.map((v) => [v, L(`RCR.Settings.${setting}.Options.${v}`)]));
+}
+
 /* -------------------------------------------------- */
 /*  Base settings app                                  */
 /* -------------------------------------------------- */
@@ -240,6 +245,57 @@ export class AmmoSettings extends RCRSettingsBase {
     return [
       this._checkbox("enableAmmoTracking"),
       this._checkbox("recoverMagicalAmmo"),
+    ];
+  }
+}
+
+/* -------------------------------------------------- */
+/*  Combat Tracker                                    */
+/* -------------------------------------------------- */
+
+export class TrackerSettings extends RCRSettingsBase {
+  static SETTING_KEYS = ["trackerHealthStyle", "trackerHealthVisibility", "enableTrackerHpEdit"];
+
+  static DEFAULT_OPTIONS = foundry.utils.mergeObject(super.DEFAULT_OPTIONS, {
+    id: "rcr-settings-tracker",
+    window: {
+      title: "RCR.Settings.Tracker.Legend",
+      icon: "fa-solid fa-heart-pulse",
+      contentClasses: ["standard-form"],
+    },
+  }, { inplace: false });
+
+  _buildSettings() {
+    return [
+      this._select("trackerHealthStyle", choices("TrackerHealthStyle", ["off", "bar", "frame"])),
+      this._select("trackerHealthVisibility", choices("TrackerHealthVisibility", ["gm", "owner", "allies", "token", "all"])),
+      this._separator(),
+      this._checkbox("enableTrackerHpEdit"),
+    ];
+  }
+}
+
+/* -------------------------------------------------- */
+/*  Initiative                                        */
+/* -------------------------------------------------- */
+
+export class InitiativeSettings extends RCRSettingsBase {
+  static SETTING_KEYS = ["trackerReorder", "hideTrackerInitiative", "initiativeChat"];
+
+  static DEFAULT_OPTIONS = foundry.utils.mergeObject(super.DEFAULT_OPTIONS, {
+    id: "rcr-settings-initiative",
+    window: {
+      title: "RCR.Settings.Initiative.Legend",
+      icon: "fa-solid fa-list-ol",
+      contentClasses: ["standard-form"],
+    },
+  }, { inplace: false });
+
+  _buildSettings() {
+    return [
+      this._select("trackerReorder", choices("TrackerReorder", ["off", "whole", "decimal"])),
+      this._select("hideTrackerInitiative", choices("HideTrackerInitiative", ["off", "enemies", "nonAllies"])),
+      this._select("initiativeChat", choices("InitiativeChat", ["show", "whisperNpc", "whisperAll", "hideNpc", "hideAll"])),
     ];
   }
 }

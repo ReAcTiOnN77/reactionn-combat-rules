@@ -36,3 +36,75 @@ form.rcr-settings hr {
   border-top: 1px solid var(--color-border-light-tertiary, rgba(255,255,255,0.1));
   margin: 0.25rem 0;
 }
+
+/* Combat tracker: health */
+.combat-tracker .rcr-portrait {
+  position: relative;
+  flex: 0 0 var(--sidebar-item-height);
+  width: var(--sidebar-item-height);
+  height: var(--sidebar-item-height);
+}
+
+.combat-tracker .rcr-portrait > .token-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.rcr-health {
+  --rcr-health-color: #4caf6d;
+  position: absolute;
+  pointer-events: none;
+}
+
+.rcr-health.rcr-bloodied { --rcr-health-color: #e0a030; }
+.rcr-health.rcr-critical,
+.rcr-health.rcr-down { --rcr-health-color: #d9443f; }
+
+.rcr-health-bar {
+  inset: auto 0 0 0;
+  height: 7px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.75);
+  border: 1px solid rgba(0, 0, 0, 0.9);
+  border-radius: 0 0 4px 4px;
+}
+
+.rcr-health-bar > span {
+  position: absolute;
+  left: 0;
+  transition: width 250ms ease;
+}
+
+.rcr-health-bar > .rcr-health-fill { inset-block: 0; background: var(--rcr-health-color); }
+.rcr-health-bar > .rcr-health-temp { top: 0; height: 2px; background: #6fc3ff; }
+
+.rcr-health-frame { inset: 0; width: 100%; height: 100%; }
+.rcr-health-frame rect { fill: none; stroke-width: 3; }
+.rcr-health-frame .rcr-health-track { stroke: rgba(0, 0, 0, 0.7); }
+.rcr-health-frame .rcr-health-fill { stroke: var(--rcr-health-color); }
+.rcr-health-frame .rcr-health-temp { stroke: #6fc3ff; stroke-width: 2; }
+
+.combat-tracker input.rcr-hp-input {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 18px;
+  padding: 0 2px;
+  font-size: var(--font-size-12, 12px);
+  text-align: center;
+}
+
+/* Combat tracker: initiative */
+.rcr-initiative-hidden { opacity: 0.6; }
+
+.combat-tracker .rcr-unrevealed {
+  margin: 0;
+  padding: 0.5rem 0.5rem 0.25rem;
+  border-top: 1px solid var(--color-border-light-tertiary, rgba(255, 255, 255, 0.1));
+  font-size: var(--font-size-12, 12px);
+  opacity: 0.7;
+}
+
+.combat-tracker .rcr-dragging { opacity: 0.4; }
+.combat-tracker .rcr-drop-before { box-shadow: 0 -2px 0 0 var(--color-warm-2, #ee9b3a); }
+.combat-tracker .rcr-drop-after { box-shadow: 0 2px 0 0 var(--color-warm-2, #ee9b3a); }

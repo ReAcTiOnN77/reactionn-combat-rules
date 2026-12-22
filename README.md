@@ -96,6 +96,18 @@ Tracks how much ammunition is used during combat then prompts the player to reco
 
 ---
 
+### **Combat Tracker**
+All options in this section and the one below are **off by default**.
+- **Health Display** — Shows remaining health on tracker portraits as a bar or a draining frame, with temporary HP in blue. Choose whose health players can see; the GM always sees everyone.
+- **Quick HP Edit** — An HP box for the GM and for creatures a player owns. Type `-10` for damage, `+5` to heal, or `24` to set HP.
+
+### **Initiative**
+- **Drag to Reorder** — The GM can drag combatants, or whole dnd5e groups, to a new place in the turn order. Ties are resolved with whole numbers or decimals.
+- **Hide Initiative From Players** — Hides the scores and turn order of hostile, or hostile and neutral, creatures. Each one stays under "Not yet acted" until its first turn, so the order reveals itself as combat goes on.
+- **Initiative Rolls in Chat** — Show them, whisper them to the GM, or skip the message, for NPCs only or for everyone.
+
+---
+
 ## Installation
 1. Open Foundry VTT  
 2. Go to **Add-on Modules → Install Module**  

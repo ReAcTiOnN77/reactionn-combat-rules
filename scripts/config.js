@@ -4,6 +4,8 @@ import {
   ElevationSettings,
   ConditionsSettings,
   AmmoSettings,
+  TrackerSettings,
+  InitiativeSettings,
 } from "./settings-app.js";
 
 export const MODULE_ID = "reactionn-combat-rules";
@@ -15,7 +17,11 @@ export const SETTING_KEYS = [
   "enableLowGround", "lowGroundBehaviour",
   "enableConditionAdvantage",
   "enableAmmoTracking", "recoverMagicalAmmo",
+  "trackerHealthStyle", "trackerHealthVisibility", "enableTrackerHpEdit",
+  "trackerReorder", "hideTrackerInitiative", "initiativeChat",
 ];
+
+const refreshTracker = () => ui.combat?.render();
 
 export function registerSettings() {
 
@@ -147,6 +153,62 @@ export function registerSettings() {
   game.settings.register(MODULE_ID, "recoverMagicalAmmo", {
     name: "RCR.Settings.RecoverMagicalAmmo.Name",
     scope: "world", config: false, type: Boolean, default: false,
+  });
+
+  /* ============================================== */
+  /*  Menu: Combat Tracker                          */
+  /* ============================================== */
+
+  game.settings.registerMenu(MODULE_ID, "trackerMenu", {
+    name: "RCR.Settings.Tracker.Menu.Name",
+    label: "RCR.Settings.Tracker.Menu.Label",
+    hint: "RCR.Settings.Tracker.Menu.Hint",
+    icon: "fa-solid fa-heart-pulse",
+    type: TrackerSettings,
+    restricted: true,
+  });
+
+  game.settings.register(MODULE_ID, "trackerHealthStyle", {
+    name: "RCR.Settings.TrackerHealthStyle.Name",
+    scope: "world", config: false, type: String, default: "off", onChange: refreshTracker,
+  });
+
+  game.settings.register(MODULE_ID, "trackerHealthVisibility", {
+    name: "RCR.Settings.TrackerHealthVisibility.Name",
+    scope: "world", config: false, type: String, default: "token", onChange: refreshTracker,
+  });
+
+  game.settings.register(MODULE_ID, "enableTrackerHpEdit", {
+    name: "RCR.Settings.EnableTrackerHpEdit.Name",
+    scope: "world", config: false, type: Boolean, default: false, onChange: refreshTracker,
+  });
+
+  /* ============================================== */
+  /*  Menu: Initiative                              */
+  /* ============================================== */
+
+  game.settings.registerMenu(MODULE_ID, "initiativeMenu", {
+    name: "RCR.Settings.Initiative.Menu.Name",
+    label: "RCR.Settings.Initiative.Menu.Label",
+    hint: "RCR.Settings.Initiative.Menu.Hint",
+    icon: "fa-solid fa-list-ol",
+    type: InitiativeSettings,
+    restricted: true,
+  });
+
+  game.settings.register(MODULE_ID, "trackerReorder", {
+    name: "RCR.Settings.TrackerReorder.Name",
+    scope: "world", config: false, type: String, default: "off", onChange: refreshTracker,
+  });
+
+  game.settings.register(MODULE_ID, "hideTrackerInitiative", {
+    name: "RCR.Settings.HideTrackerInitiative.Name",
+    scope: "world", config: false, type: String, default: "off", onChange: refreshTracker,
+  });
+
+  game.settings.register(MODULE_ID, "initiativeChat", {
+    name: "RCR.Settings.InitiativeChat.Name",
+    scope: "world", config: false, type: String, default: "show",
   });
 }
 

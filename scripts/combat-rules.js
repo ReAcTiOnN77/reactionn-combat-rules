@@ -14,6 +14,8 @@ import {
   onCombatDelete,
   registerSocketListener,
 } from "./ammo-tracker.js";
+import { onRenderCombatTracker, onActorUpdate, onTokenUpdate, onTurnReveal } from "./combat-tracker.js";
+import { onPreCreateChatMessage } from "./initiative-chat.js";
 
 const L = (key) => game.i18n.localize(key);
 const LF = (key, data) => game.i18n.format(key, data);
@@ -313,6 +315,16 @@ Hooks.on("updateCombat", onCombatUpdate);
 Hooks.on("createCombatant", onCombatantCreate);
 Hooks.on("preDeleteCombat", onCombatPreDelete);
 Hooks.on("deleteCombat", onCombatDelete);
+
+/* -------------------------------------------------- */
+/*  Combat tracker and initiative hooks                */
+/* -------------------------------------------------- */
+
+Hooks.on("renderCombatTracker", onRenderCombatTracker);
+Hooks.on("updateActor", onActorUpdate);
+Hooks.on("updateToken", onTokenUpdate);
+Hooks.on("updateCombat", onTurnReveal);
+Hooks.on("preCreateChatMessage", onPreCreateChatMessage);
 
 /* -------------------------------------------------- */
 /*  Init & Ready                                       */
